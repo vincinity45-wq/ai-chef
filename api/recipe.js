@@ -20,7 +20,16 @@ export default async function handler(req, res) {
 
     const data = await r.json();
 
-    const text = data.output?.[0]?.content?.[0]?.text || "결과 없음";
+    let text = "결과 없음";
+
+// 1순위: 최신 필드
+if (data.output_text) {
+  text = data.output_text;
+}
+// 2순위: 기존 구조
+else if (data.output?.[0]?.content?.[0]?.text) {
+  text = data.output[0].content[0].text;
+}
 
     res.status(200).json({ recipe: text });
 
