@@ -25,7 +25,11 @@ async function go() {
 
     const d = await res.json();
 
-    r.innerHTML = d.recipe;
+    if (!d.recipe) {
+  r.innerHTML = "❌ 결과 없음 (API 응답 문제)";
+} else {
+  r.innerHTML = d.recipe;
+}
 
   } catch (e) {
     r.innerHTML = "에러";
