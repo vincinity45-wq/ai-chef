@@ -62,7 +62,9 @@ export default async function handler(req, res) {
     }
 
     // 6. 반환
-    res.status(200).json({ recipe: text });
+    res.status(200).json({ 
+  recipe: text || "❌ 레시피 생성 실패 (응답 없음)"
+});
 
   } catch (err) {
     console.error(err);
