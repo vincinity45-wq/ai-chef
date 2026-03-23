@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>AI 에코셰프</h2>
+
+<input id="i" placeholder="재료 입력">
+<button onclick="go()">실행</button>
+
+<div id="r"></div>
+
+<script>
+async function go() {
+  const v = document.getElementById("i").value;
+  const r = document.getElementById("r");
+
+  r.innerHTML = "로딩...";
+
+  try {
+    const res = await fetch("/api/recipe", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ ingredients: v })
+    });
+
+    const d = await res.json();
+
+    r.innerHTML = d.recipe;
+
+  } catch (e) {
+    r.innerHTML = "에러";
+  }
+}
+</script>
+
+</body>
+</html>
